@@ -28,7 +28,7 @@ function renderCatalog(){
  for(const product of catalog.filter(v=>selectedCategory==="all"||v.category===selectedCategory)){
   const card=document.createElement("article");card.className="product-card";
   const photo=document.createElement("button");photo.type="button";photo.className="product-photo";photo.setAttribute("aria-label",product.name[lang]+": "+t("discover"));
-  const img=document.createElement("img");img.src="assets/"+product.image+".jpg";img.alt="";img.loading="lazy";img.width=400;img.height=400;photo.append(img);photo.addEventListener("click",()=>search(product.query,true,{name:product.name[lang],example:product.image,offers:[],ref:{}}));
+  const img=document.createElement("img");img.src=""+product.image+".jpg";img.alt="";img.loading="lazy";img.width=400;img.height=400;photo.append(img);photo.addEventListener("click",()=>search(product.query,true,{name:product.name[lang],example:product.image,offers:[],ref:{}}));
   const category=document.createElement("p");category.className="product-category";category.textContent=t(({tech:"tech",food:"food",fashion:"fashionCat",beauty:"beautyCat"})[product.category]);
   const title=document.createElement("h3");title.className="product-title";title.textContent=product.name[lang];
   const btn=document.createElement("button");btn.type="button";btn.className="product-cta";btn.textContent=t("discover");btn.addEventListener("click",()=>search(product.query,true,{name:product.name[lang],example:product.image,offers:[],ref:{}}));card.append(photo,category,title,btn);grid.append(card);
@@ -84,7 +84,7 @@ function showDetail(){
  $("detail-status").textContent=t(d.scan?(d.ref?.match==="barcode"?"barcodeStatus":"scanStatus"):"searchStatus");
  const img=$("detail-img"),empty=$("no-photo"),caption=$("photo-caption");
  img.hidden=true;empty.hidden=false;caption.hidden=true;img.removeAttribute("src");$("detail-photo").classList.add("no-image");$("image-search").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(activeQuery);
- const image=d.ref?.image||(d.example?"assets/"+d.example+".jpg":null);
+ const image=d.ref?.image||(d.example?""+d.example+".jpg":null);
  if(image){
   img.alt=d.ref?.name||d.name;img.referrerPolicy="no-referrer";
   img.onload=()=>{img.hidden=false;empty.hidden=true;caption.hidden=false;$("detail-photo").classList.remove("no-image")};
